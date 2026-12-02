@@ -87,4 +87,124 @@
 
     #status {
       margin-top: 18px;
-      padding: 
+      padding: 14px;
+      border-radius: 10px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ১. মেইন মেনু স্ক্রিন -->
+  <div id="screen-main" class="screen active">
+    <h2>AMADER BAJAR</h2>
+    <p class="sub">যেকোনো অপশন বেছে নিন</p>
+
+    <div class="grid">
+      <button class="btn dark-green" onclick="openScreen('screen-deposit', '💰 Deposit')">💰 Deposit</button>
+      <button class="btn dark-blue" onclick="openScreen('screen-buy', '🛍️ Buy Product')">🛍️ Buy Product</button>
+      <button class="btn dark-green" onclick="selectAction('👤 My Profile')">👤 My Profile</button>
+      <button class="btn dark-green" onclick="selectAction('📜 Deposit History')">📜 Deposit History</button>
+      <button class="btn dark-black" onclick="selectAction('☎️ Support')">☎️ Support</button>
+      <button class="btn green" onclick="openScreen('screen-admin', '⚙️ Admin Dashboard')">⚙️ Admin Dashboard</button>
+    </div>
+  </div>
+
+  <!-- ২. Deposit সাব-মেনু স্ক্রিন -->
+  <div id="screen-deposit" class="screen">
+    <h2>💰 Deposit</h2>
+    <p class="sub">পেমেন্ট মেথড সিলেক্ট করুন</p>
+
+    <div class="grid">
+      <button class="btn bkash full" onclick="selectAction('বিকাশ (bKash)')">বিকাশ (bKash)</button>
+      <button class="btn nagad full" onclick="selectAction('নগদ (Nagad)')">নগদ (Nagad)</button>
+      <button class="btn binance full" onclick="selectAction('বাইনান্স (Binance)')">বাইনান্স (Binance)</button>
+      <button class="btn black full" onclick="openScreen('screen-main', '⬅️ Back')">⬅️ Back</button>
+    </div>
+  </div>
+
+  <!-- ৩. Buy Product সাব-মেনু স্ক্রিন -->
+  <div id="screen-buy" class="screen">
+    <h2>🛍️ Buy Product</h2>
+    <p class="sub">ক্যাটাগরি বা প্রোডাক্ট বেছে নিন</p>
+
+    <div class="grid">
+      <button class="btn dark-blue" onclick="selectAction('Proxy')">Proxy</button>
+      <button class="btn dark-blue" onclick="selectAction('Hotmail')">Hotmail</button>
+      <button class="btn dark-blue" onclick="selectAction('Outlook')">Outlook</button>
+      <button class="btn dark-blue" onclick="selectAction('Outlook FR')">Outlook FR</button>
+      <button class="btn dark-blue full" onclick="selectAction('All Gmail')">All Gmail</button>
+      <button class="btn black full" onclick="openScreen('screen-main', '⬅️ Back')">⬅️ Back</button>
+    </div>
+  </div>
+
+  <!-- ৪. Admin Dashboard সাব-মেনু স্ক্রিন -->
+  <div id="screen-admin" class="screen">
+    <h2>⚙️ Admin Dashboard</h2>
+    <p class="sub">অ্যাডমিন কন্ট্রোল প্যানেল</p>
+
+    <div class="grid">
+      <div class="section-title">Product & Stock</div>
+      <button class="btn green" onclick="selectAction('Add Product')">Add Product</button>
+      <button class="btn green" onclick="selectAction('Add Stock')">Add Stock</button>
+      <button class="btn blue" onclick="selectAction('Manage Product')">Manage Product</button>
+      <button class="btn green" onclick="selectAction('Add Category')">Add Category</button>
+
+      <div class="section-title">Orders & Finance</div>
+      <button class="btn amber" onclick="selectAction('Pending Deposit')">Pending Deposit</button>
+      <button class="btn slate" onclick="selectAction('Payment Setting')">Payment Setting</button>
+      <button class="btn purple" onclick="selectAction('All Orders')">All Orders</button>
+      <button class="btn cyan" onclick="selectAction('Reports')">Reports</button>
+
+      <div class="section-title">Users & System</div>
+      <button class="btn blue" onclick="selectAction('Customer')">Customer</button>
+      <button class="btn amber" onclick="selectAction('Adjust Balance')">Adjust Balance</button>
+      <button class="btn red" onclick="selectAction('Broadcast')">Broadcast</button>
+      <button class="btn slate" onclick="confirmMaintenance()">🔧 Maintenance</button>
+
+      <button class="btn black full" onclick="openScreen('screen-main', '⬅️ Back')">⬅️ Back</button>
+    </div>
+  </div>
+
+  <div id="status">রেডি: উপরের যেকোনো বাটনে চাপ দিয়ে টেস্ট করুন।</div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    function haptic() {
+      if (tg.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred("medium");
+      }
+    }
+
+    function openScreen(screenId, label) {
+      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+      document.getElementById("status").innerHTML = "বর্তমান পেজ: <b>" + label + "</b>";
+      haptic();
+    }
+
+    function selectAction(name) {
+      document.getElementById("status").innerHTML = "আপনি সিলেক্ট করেছেন: <b>" + name + "</b>";
+      haptic();
+    }
+
+    function confirmMaintenance() {
+      haptic();
+      if (tg.showConfirm) {
+        tg.showConfirm("আপনি কি Maintenance মোড পরিবর্তন করতে চান?", function(ok) {
+          document.getElementById("status").innerHTML = ok
+            ? "<b>🔧 Maintenance</b> কনফার্ম করা হয়েছে।"
+            : "<b>🔧 Maintenance</b> বাতিল করা হয়েছে।";
+        });
+      } else {
+        selectAction("🔧 Maintenance");
+      }
+    }
+  </script>
+</body>
+</html>
