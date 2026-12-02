@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMADER BAJAR Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #0f172a;
+      color: #ffffff;
+    }
+    h2 {
+      margin: 0 0 6px 0;
+      font-size: 20px;
+      text-align: center;
+    }
+    p.sub {
+      margin: 0 0 18px 0;
+      font-size: 13px;
+      color: #94a3b8;
+      text-align: center;
+    }
+    .screen {
+      display: none;
+    }
+    .screen.active {
+      display: block;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .full {
+      grid-column: span 2;
+    }
+    .section-title {
+      grid-column: span 2;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 6px;
+      padding-left: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 15px 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+      opacity: 0.9;
+    }
+
+    /* কাস্টম কালার ক্লাসসমূহ */
+    .dark-green { background: #15803d; }      /* গাঢ় সবুজ */
+    .green { background: #16a34a; }           /* সবুজ */
+    .dark-blue { background: #1d4ed8; }       /* গাঢ় নীল */
+    .blue { background: #2563eb; }            /* নীল */
+    .dark-black { background: #111827; border: 1px solid #374151; } /* গাঢ় কালো */
+    .black { background: #000000; border: 1px solid #374151; }      /* কালো */
+
+    /* পেমেন্ট ও স্পেশাল বাটন কালার */
+    .bkash { background: #e2136e; }           /* বিকাশ গোলাপি */
+    .nagad { background: #f97316; }           /* নগদ কমলা */
+    .binance { background: #eab308; color: #111827; } /* বাইনান্স হলুদ */
+
+    /* অ্যাডমিন ড্যাশবোর্ড বাটন কালার */
+    .purple { background: #7c3aed; }
+    .cyan { background: #0891b2; }
+    .amber { background: #d97706; }
+    .red { background: #dc2626; }
+    .slate { background: #334155; }
+
+    #status {
+      margin-top: 18px;
+      padding: 
